@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Gallery v2.1 beta demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { max-width: 1100px; margin: 24px auto; padding: 0 16px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  </style>
+</head>
+<body>
+  <h1>Product Gallery v2.1 beta demo</h1>
+<div class="pgwb">
+  <div class="pgwb-grid">
+    <div class="pgwb-stage"><div id="pgwb-gallery"></div></div>
+    <div class="pgwb-panel" role="group" aria-label="Product Gallery controls">
+      <h4>Layout</h4>
+      <div class="pgwb-row"><label for="pgwb-mode">Display mode</label>
+        <select id="pgwb-mode"><option value="classic">classic</option><option value="expanded">expanded</option></select></div>
+      <div class="pgwb-row"><label for="pgwb-carousel">Carousel style</label>
+        <select id="pgwb-carousel"><option>thumbnails</option><option>indicators</option><option>none</option></select></div>
+      <div class="pgwb-row"><label for="pgwb-location">Carousel location</label>
+        <select id="pgwb-location"><option>left</option><option>right</option><option>top</option><option>bottom</option></select></div>
+      <div class="pgwb-row"><label for="pgwb-aspect">Aspect ratio</label>
+        <select id="pgwb-aspect"><option>1:1</option><option>4:3</option><option>16:9</option><option>3:4</option></select></div>
+      <div class="pgwb-row"><label for="pgwb-transition">Transition</label>
+        <select id="pgwb-transition"><option>slide</option><option>fade</option><option>none</option></select></div>
+      <div class="pgwb-row"><label for="pgwb-nav">Navigation buttons</label>
+        <select id="pgwb-nav"><option>mouseover</option><option>always</option><option>none</option></select></div>
+      <div class="pgwb-row"><label for="pgwb-loop">Endless loop</label><input type="checkbox" id="pgwb-loop"></div>
+      <h4>Zoom</h4>
+      <div class="pgwb-row"><label for="pgwb-zoomtype">Zoom type</label>
+        <select id="pgwb-zoomtype"><option>inline</option><option>flyout</option><option>popup</option></select></div>
+      <div class="pgwb-row"><label for="pgwb-zoomtrigger">Zoom trigger</label>
+        <select id="pgwb-zoomtrigger"><option>click</option><option>hover</option></select></div>
+      <h4>Style</h4>
+      <div class="pgwb-row"><label for="pgwb-active">Accent color (<code>themeProps.active</code>)</label>
+        <input type="color" id="pgwb-active" value="#0078ff"></div>
+      <div class="pgwb-row"><label for="pgwb-radius">Rounded corners and border</label><input type="checkbox" id="pgwb-radius"></div>
+      <h4>Video, 3D, and 360 spin</h4>
+      <div class="pgwb-row"><label for="pgwb-player">Video player</label>
+        <select id="pgwb-player"><option value="cloudinary">Cloudinary Video Player</option><option value="native">native HTML5</option></select></div>
+      <div class="pgwb-row"><label for="pgwb-audiodesc">Audio description (<code>preferAudioDescription</code>)</label><input type="checkbox" id="pgwb-audiodesc"></div>
+      <div class="pgwb-row"><label for="pgwb-rotate">Rotate buttons (spin and 3D)</label><input type="checkbox" id="pgwb-rotate" checked></div>
+      <div class="pgwb-row"><label for="pgwb-autorotate">3D auto-rotate</label><input type="checkbox" id="pgwb-autorotate"></div>
+      <h4>Language</h4>
+      <div class="pgwb-row"><label for="pgwb-lang">Widget labels</label>
+        <select id="pgwb-lang"><option value="en">English</option><option value="pl">Polski</option><option value="fr">Français</option></select></div>
+      <h4>Instance methods</h4>
+      <div class="pgwb-btns">
+        <button type="button" id="pgwb-prev">prevItem()</button>
+        <button type="button" id="pgwb-next">nextItem()</button>
+        <button type="button" id="pgwb-video">setItem(video)</button>
+        <button type="button" id="pgwb-spin">setItem(spin)</button>
+        <button type="button" id="pgwb-3d">setItem(3D)</button>
+      </div>
+      <p class="pgwb-note">Tip: click into the gallery and use the arrow keys, <kbd>Tab</kbd>, <kbd>Enter</kbd>, and <kbd>Esc</kbd>.</p>
+    </div>
+  </div>
+  <div class="pgwb-log" id="pgwb-log" role="log" aria-live="off" aria-label="Gallery events"></div>
+</div>
+
+  <!-- The widget library, pinned to an exact version (don't use "latest" in production) -->
+  <script src="https://product-gallery-v2.cloudinary.com/2.1.0-beta.0/all.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
