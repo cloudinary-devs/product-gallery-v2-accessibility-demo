@@ -28,7 +28,6 @@
         <select id="pgwb-transition"><option>slide</option><option>fade</option><option>none</option></select></div>
       <div class="pgwb-row"><label for="pgwb-nav">Navigation buttons</label>
         <select id="pgwb-nav"><option>mouseover</option><option>always</option><option>none</option></select></div>
-      <div class="pgwb-row"><label for="pgwb-loop">Endless loop</label><input type="checkbox" id="pgwb-loop"></div>
       <h4>Zoom</h4>
       <div class="pgwb-row"><label for="pgwb-zoomtype">Zoom type</label>
         <select id="pgwb-zoomtype"><option>inline</option><option>flyout</option><option>popup</option></select></div>
@@ -58,7 +57,8 @@
       <p class="pgwb-note">Tip: click into the gallery and use the arrow keys, <kbd>Tab</kbd>, <kbd>Enter</kbd>, and <kbd>Esc</kbd>.</p>
     </div>
   </div>
-  <div class="pgwb-log" id="pgwb-log" role="log" aria-live="off" aria-label="Gallery events"></div>
+  <div class="pgwb-log-title" id="pgwb-log-title">Event log:</div>
+  <div class="pgwb-log" id="pgwb-log" role="log" aria-live="off" aria-labelledby="pgwb-log-title"></div>
 </div>
 
   <!-- The widget library, pinned to an exact version (don't use "latest" in production) -->
