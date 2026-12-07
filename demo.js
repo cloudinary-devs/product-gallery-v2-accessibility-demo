@@ -1,5 +1,5 @@
 // Product Gallery v2.1 beta demo script.
-// Requires the widget library (https://product-gallery-v2.cloudinary.com/2.1.0-beta.0/all.js) to be loaded first
+// Requires the widget library (https://product-gallery-v2.cloudinary.com/2.1.0-beta.1/all.js) to be loaded first
 // and the control panel markup from index.html to be on the page.
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -17,68 +17,9 @@
     ['red_sneaker_6_detail', 'Close-up of the sneaker laces and tongue']
   ];
   const images = stills.map(([id, altText]) => ({ publicId: FOLDER + id, altText }));
+  // Translations for the widget's own labels. English is the default, so it needs none:
+  // an empty texts object puts every label back.
   const texts = {
-    // English is spelled out in full too: update() keeps any label you leave out, so an empty set wouldn't undo a translation
-    en: {
-      nextAsset: 'Next asset',
-      previousAsset: 'Previous asset',
-      thumbnailsForward: 'Scroll thumbnails forward',
-      thumbnailsBack: 'Scroll thumbnails back',
-      thumbnails: 'Thumbnails',
-      showAsset: 'Show {name}',
-      showAssetAt: 'Show asset {position} of {total}',
-      close: 'Close',
-      zoomIn: 'Zoom in',
-      zoomOut: 'Zoom out',
-      gallery: 'Image gallery',
-      model3d: '3D model',
-      spinView: '360 degree view',
-      rotateSpin: 'Rotate 360 view',
-      rotateLeft: 'Rotate left',
-      rotateRight: 'Rotate right',
-      video: 'video',
-      mediaError: 'Failed to load media',
-      loading: 'Loading',
-      linkCopied: 'Link copied',
-      zoomLevel: 'Zoom level {level} of {total}',
-      zoomReset: 'Zoom reset',
-      zoomPanHint: 'Zoomed in. Use the arrow keys to pan, Escape to zoom out.',
-      zoomLevelPanHint: 'Zoom level {step} of {steps}. Use the arrow keys to pan.',
-      arQrModal: 'View in AR',
-      closeQrModal: 'Close QR modal',
-      carousel: 'carousel',
-      slide: 'slide',
-      slidePosition: '{position} of {total}',
-      zoom: 'Zoom',
-      zoomAsset: 'Zoom: {name}',
-      indicators: 'Gallery assets',
-      goToAsset: 'Go to asset {index} of {total}',
-      rotateModel: 'Rotate 3D model',
-      rotateUp: 'Rotate up',
-      rotateDown: 'Rotate down',
-      pauseRotation: 'Pause rotation',
-      startRotation: 'Start rotation',
-      model3dKeyboardHint: 'Use the arrow keys to rotate, plus and minus to zoom',
-      model3dKeyboardHintButtons: 'Use the rotate buttons or the arrow keys to rotate, plus and minus to zoom',
-      arQrCode: 'QR code to open this model in AR',
-      arScanQrCode: 'Scan this QR code:',
-      copyArLink: 'Copy AR link',
-      linkCopyFailed: "Couldn't copy. Select the link below.",
-      arLink: 'AR link',
-      arInstructions: 'AR instructions',
-      play: 'Play',
-      pause: 'Pause',
-      playAsset: 'Play: {name}',
-      pauseAsset: 'Pause: {name}',
-      galleryAsset: 'Gallery asset {position} of {total}',
-      assetWithMediaType: '{name}, {mediaType}',
-      slideAnnouncement: '{position}: {name}',
-      noMediaAssets: 'No media assets available for preview',
-      viewInAr: 'View in AR',
-      arIntro: '{emphasis} in augmented reality',
-      arIntroEmphasis: 'View in your own space',
-      poweredByCloudinary: 'Powered by Cloudinary'
-    },
     pl: {
       nextAsset: 'Następny element',
       previousAsset: 'Poprzedni element',
@@ -200,10 +141,17 @@
       poweredByCloudinary: 'Propulsé par Cloudinary'
     }
   };
+  // The hints on the spin viewer and the zoom viewer are options, not part of accessibilityProps.texts,
+  // so they are translated here and passed in spinProps and zoomProps.
+  const tips = {
+    en: { spin: 'Drag to rotate', spinTouch: 'Swipe to rotate', zoom: 'Click to zoom', zoomTouch: 'Tap to zoom' },
+    fr: { spin: 'Faites glisser pour faire pivoter', spinTouch: 'Balayez pour faire pivoter', zoom: 'Cliquez pour zoomer', zoomTouch: 'Touchez pour zoomer' },
+    pl: { spin: 'Przeciągnij, aby obrócić', spinTouch: 'Przesuń palcem, aby obrócić', zoom: 'Kliknij, aby powiększyć', zoomTouch: 'Dotknij, aby powiększyć' }
+  };
   // Single source of truth for everything the controls can change.
   const state = {
-    mode: 'classic', carouselStyle: 'thumbnails', carouselLocation: 'left', aspectRatio: '1:1',
-    transition: 'slide', navigation: 'mouseover',
+    mode: 'classic', columns: 2, firstItemSpan: false, carouselStyle: 'thumbnails', carouselLocation: 'left', aspectRatio: '1:1',
+    transition: 'slide', loop: false, navigation: 'mouseover',
     zoomType: 'inline', zoomTrigger: 'click',
     active: '#0078ff', radius: 0,
     player: 'cloudinary', audioDesc: false, rotate: true, autoRotate: false, lang: 'en'
@@ -231,11 +179,12 @@
   function options() {
     const s = state;
     return {
-      displayProps: { mode: s.mode, spacing: 12 },
+      displayProps: { mode: s.mode, spacing: 12, columns: s.columns, firstItemSpan: s.firstItemSpan ? 'all' : 'none' },
       carouselStyle: s.carouselStyle,
       carouselLocation: s.carouselLocation,
       aspectRatio: s.aspectRatio,
       transition: s.transition,
+      carouselLoop: s.loop ? 'jump' : false,
       navigation: s.navigation,
       radius: s.radius,
       borderWidth: s.radius ? 2 : 0,
@@ -243,12 +192,13 @@
       themeProps: { active: s.active },
       zoomProps: {
         type: s.zoomType, trigger: s.zoomTrigger,
-        steps: s.zoomType === 'popup' ? 3 : 0, stepLimit: true, level: 1.5
+        steps: s.zoomType === 'popup' ? 3 : 0, stepLimit: true, level: 1.5,
+        tipText: tips[s.lang].zoom, tipTouchText: tips[s.lang].zoomTouch
       },
       videoProps: { playerType: s.player, controls: 'all', autoplay: false, sound: false, bigPlayButton: true, preferAudioDescription: s.audioDesc },
-      spinProps: { showRotateButtons: s.rotate, animate: 'none' },
+      spinProps: { showRotateButtons: s.rotate, animate: 'none', tipText: tips[s.lang].spin, tipTouchText: tips[s.lang].spinTouch },
       ar3dProps: { showAR: true, autoRotate: s.autoRotate, showRotateButtons: s.rotate, showZoomButtons: true },
-      accessibilityProps: { language: s.lang, texts: texts[s.lang] },
+      accessibilityProps: { language: s.lang, texts: texts[s.lang] || {} },
       viewportBreakpoints: [{ breakpoint: 520, carouselStyle: 'indicators', carouselLocation: 'bottom', navigation: 'always' }]
     };
   }
@@ -267,19 +217,18 @@
   write('Gallery events appear here. Interact with the gallery!');
   const EVENTS = ['thumbclick', 'thumbnext', 'thumbprev', 'viewernext', 'viewerprev', 'indicatorclick', 'zoomin', 'zoomout',
     'videostart', 'videopause', 'videoprogress', 'spinclick', '3dmodelloaded', 'onQrReady'];
-  function create(startIndex) {
+  function create() {
     gallery = cloudinary.galleryWidget({
       container: '#pgwb-gallery',
       cloudName: 'demo',
       mediaAssets,
-      startIndex,
       ...options()
     });
     gallery.render();
     EVENTS.forEach((evt) => gallery.on(evt, (d) => write(evt, d)));
     window.pgwbGallery = gallery; // handy for poking around in the console
   }
-  create(0);
+  create();
   // Controls: each one changes state, then calls update() with the affected options.
   function bind(id, key, parse) {
     $(id).addEventListener('change', (e) => {
@@ -287,15 +236,6 @@
       state[key] = parse ? parse(el) : el.value;
       if (state.mode === 'expanded' && (state.carouselLocation === 'top' || state.carouselLocation === 'bottom')) {
         state.carouselLocation = 'left'; $('pgwb-location').value = 'left';
-      }
-      if (key === 'transition') {
-        // update() doesn't re-lay out the slides when the transition changes, so recreate the gallery instead
-        const index = gallery.getActiveIndex();
-        gallery.destroy();
-        $('pgwb-gallery').innerHTML = '';
-        create(index);
-        write(`transition = ${state[key]}: recreated the gallery`);
-        return;
       }
       gallery.update(options());
       write(`update(): ${key} = ${state[key]}`);
@@ -305,6 +245,9 @@
   bind('pgwb-carousel', 'carouselStyle');
   bind('pgwb-location', 'carouselLocation');
   bind('pgwb-aspect', 'aspectRatio');
+  bind('pgwb-columns', 'columns', (el) => Number(el.value));
+  bind('pgwb-firstspan', 'firstItemSpan', (el) => el.checked);
+  bind('pgwb-loop', 'loop', (el) => el.checked);
   bind('pgwb-transition', 'transition');
   bind('pgwb-nav', 'navigation');
   bind('pgwb-zoomtype', 'zoomType');

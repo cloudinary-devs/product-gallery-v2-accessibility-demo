@@ -18,6 +18,9 @@
       <h4>Layout</h4>
       <div class="pgwb-row"><label for="pgwb-mode">Display mode</label>
         <select id="pgwb-mode"><option value="classic">classic</option><option value="expanded">expanded</option></select></div>
+      <div class="pgwb-row"><label for="pgwb-columns">Columns (expanded mode)</label>
+        <select id="pgwb-columns"><option>1</option><option selected>2</option><option>3</option></select></div>
+      <div class="pgwb-row"><label for="pgwb-firstspan">First item spans all columns (<code>firstItemSpan</code>)</label><input type="checkbox" id="pgwb-firstspan"></div>
       <div class="pgwb-row"><label for="pgwb-carousel">Carousel style</label>
         <select id="pgwb-carousel"><option>thumbnails</option><option>indicators</option><option>none</option></select></div>
       <div class="pgwb-row"><label for="pgwb-location">Carousel location</label>
@@ -26,6 +29,7 @@
         <select id="pgwb-aspect"><option>1:1</option><option>4:3</option><option>16:9</option><option>3:4</option></select></div>
       <div class="pgwb-row"><label for="pgwb-transition">Transition</label>
         <select id="pgwb-transition"><option>slide</option><option>fade</option><option>none</option></select></div>
+      <div class="pgwb-row"><label for="pgwb-loop">Carousel loop (<code>carouselLoop</code>)</label><input type="checkbox" id="pgwb-loop"></div>
       <div class="pgwb-row"><label for="pgwb-nav">Navigation buttons</label>
         <select id="pgwb-nav"><option>mouseover</option><option>always</option><option>none</option></select></div>
       <h4>Zoom</h4>
@@ -62,7 +66,7 @@
 </div>
 
   <!-- The widget library, pinned to an exact version (don't use "latest" in production) -->
-  <script src="https://product-gallery-v2.cloudinary.com/2.1.0-beta.0/all.js"></script>
+  <script src="https://product-gallery-v2.cloudinary.com/2.1.0-beta.1/all.js"></script>
   <script src="demo.js"></script>
 </body>
 </html>

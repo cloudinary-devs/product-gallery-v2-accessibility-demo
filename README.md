@@ -1,6 +1,6 @@
 # Product Gallery v2.1 beta demo
 
-A live demo of Cloudinary's [Product Gallery widget](https://cloudinary.com/documentation/product_gallery) (version `2.1.0-beta.0`), with a control panel that changes the widget's configuration through its `update()` method.
+A live demo of Cloudinary's [Product Gallery widget](https://cloudinary.com/documentation/product_gallery) (version `2.1.0-beta.1`), with a control panel that changes the widget's configuration through its `update()` method.
 
 It shows images, a captioned video with an audio-described version, a 360 spin set, and a 3D model in one gallery, and the accessibility features added in 2.1: keyboard support, screen reader and voice control support, captions and subtitles, audio description, translated labels, and rotate buttons.
 
